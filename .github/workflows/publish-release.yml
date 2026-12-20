@@ -3,8 +3,8 @@ name: Publish executables to GitHub Release
 on:
   push:
     tags:
-      - 'vB*'
-      - 'v[0-9]*'
+      - 'notebook-vB*'
+      - 'notebook-v[0-9]*'
 
 permissions:
   contents: write
@@ -15,11 +15,12 @@ jobs:
     steps:
       - name: Download executables from the tagged revision
         run: |
-          if [[ ! "$GITHUB_REF_NAME" =~ ^vB[0-9]+\.[0-9]+\.[0-9]+$ && ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+$ ]]; then
+          if [[ ! "$GITHUB_REF_NAME" =~ ^notebook-(vB[0-9]+\.[0-9]+\.[0-9]+|v[0-9]+\.[0-9]+)$ ]]; then
             echo "Unsupported release tag: $GITHUB_REF_NAME" >&2
             exit 1
           fi
-          notebook_file="Notebook_${GITHUB_REF_NAME}.exe"
+          version="${GITHUB_REF_NAME#notebook-}"
+          notebook_file="Notebook_${version}.exe"
           tag_url=$(python3 -c 'from urllib.parse import quote; import os; print(quote(os.environ["GITHUB_REF_NAME"], safe=""))')
           base_url="https://raw.githubusercontent.com/InfoLight-pl/InfoLight/$tag_url"
           mkdir -p release-assets
@@ -36,8 +37,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          version="${GITHUB_REF_NAME#notebook-}"
           gh release create "$GITHUB_REF_NAME" \
             'release-assets/installer(15).exe' \
-            "release-assets/Notebook_${GITHUB_REF_NAME}.exe" \
-            --title "IL Notebook $GITHUB_REF_NAME" \
+            "release-assets/Notebook_${version}.exe" \
+            --title "IL Notebook $version" \
             --generate-notes
