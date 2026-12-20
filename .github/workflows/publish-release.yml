@@ -18,7 +18,7 @@ jobs:
             echo "Unsupported release tag: $GITHUB_REF_NAME" >&2
             exit 1
           fi
-          notebook_file="Notebook_${GITHUB_REF_NAME#v}.exe"
+          notebook_file="Notebook_${GITHUB_REF_NAME}.exe"
           tag_url=$(python3 -c 'from urllib.parse import quote; import os; print(quote(os.environ["GITHUB_REF_NAME"], safe=""))')
           base_url="https://raw.githubusercontent.com/InfoLight-pl/InfoLight/$tag_url"
           mkdir -p release-assets
@@ -37,6 +37,6 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             'release-assets/installer(15).exe' \
-            "release-assets/Notebook_${GITHUB_REF_NAME#v}.exe" \
+            "release-assets/Notebook_${GITHUB_REF_NAME}.exe" \
             --title "InfoLight $GITHUB_REF_NAME" \
             --generate-notes
