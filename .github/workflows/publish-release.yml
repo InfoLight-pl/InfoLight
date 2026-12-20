@@ -39,5 +39,5 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             'release-assets/installer(15).exe' \
             "release-assets/Notebook_${GITHUB_REF_NAME}.exe" \
-            --title "InfoLight $GITHUB_REF_NAME" \
+            --title "IL Notebook $GITHUB_REF_NAME" \
             --generate-notes
