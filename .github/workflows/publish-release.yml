@@ -1,0 +1,29 @@
+name: Publish executables to GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged revision
+        uses: actions/checkout@v4
+
+      - name: Create release and upload executables
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notebook_file="Notebook/Notebook_${GITHUB_REF_NAME#v}.exe"
+          test -f "installer/installer(15).exe"
+          test -f "$notebook_file"
+          gh release create "$GITHUB_REF_NAME" \
+            'installer/installer(15).exe' \
+            "$notebook_file" \
+            --title "InfoLight $GITHUB_REF_NAME" \
+            --generate-notes
