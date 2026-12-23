@@ -1,0 +1,15 @@
+INSTRUKCJA INFOLIGHT NOTEBOOK
+======================================================
+
+[[CHECKBOX:checkbox|0]] --> [[CHECKBOX :<tekst w okienku>|0]] 
+[[ENTRY:pole tekstowe|]] --> [[ENTRY :<tekst przy polu>|]]
+[[BUTTON:przycisk|<po kliknięciu wyświetli się komunikat>]] ---> [[BUTTON :<tekst na przycisku>|<komunikat po kliknięciu komunikat>]]
+[[BUTTON:<przycisk z linkiem>|https://www.example.com]] ---> [[BUTTON :<przycisk z linkiem>|https://www.example.com]]
+{{TZ:2026-12-23 14:23:42|Europe/Warsaw|DEC}} ---> wstaw--->hammer time
+======================================================
+{front ="Caladea"}{/ front}
+
+
+
+
+
